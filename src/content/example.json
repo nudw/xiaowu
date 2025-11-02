@@ -1,0 +1,10 @@
+{
+  "title": "Example Content",
+  "description": "This is an example content file to demonstrate the content structure.",
+  "features": [
+    "Modern web development",
+    "TypeScript support",
+    "Responsive design",
+    "Component architecture"
+  ]
+}
