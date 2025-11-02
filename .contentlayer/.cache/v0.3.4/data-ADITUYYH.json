@@ -1,0 +1,28 @@
+{
+  "cacheItemsMap": {
+    "pages/about.mdx": {
+      "document": {
+        "title": "About Us",
+        "description": "Learn more about our company and mission",
+        "body": {
+          "raw": "\n# About Us\n\nWelcome to our about page! This is a sample MDX file that demonstrates how Contentlayer works with our Next.js application.\n\n## Our Mission\n\nWe are dedicated to creating amazing web experiences using modern technologies like Next.js, TypeScript, and Tailwind CSS.\n\n## Technologies We Use\n\n- **Next.js** - React framework for production\n- **TypeScript** - Type-safe JavaScript\n- **Tailwind CSS** - Utility-first CSS framework\n- **Contentlayer** - Content management for MDX\n\nThis content is processed by Contentlayer and made available to your Next.js application with full type safety.",
+          "code": "var Component=(()=>{var h=Object.create;var o=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var u=Object.getPrototypeOf,g=Object.prototype.hasOwnProperty;var f=(n,e)=>()=>(e||n((e={exports:{}}).exports,e),e.exports),x=(n,e)=>{for(var i in e)o(n,i,{get:e[i],enumerable:!0})},a=(n,e,i,s)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let r of m(e))!g.call(n,r)&&r!==i&&o(n,r,{get:()=>e[r],enumerable:!(s=p(e,r))||s.enumerable});return n};var y=(n,e,i)=>(i=n!=null?h(u(n)):{},a(e||!n||!n.__esModule?o(i,\"default\",{value:n,enumerable:!0}):i,n)),j=n=>a(o({},\"__esModule\",{value:!0}),n);var c=f((_,l)=>{l.exports=_jsx_runtime});var S={};x(S,{default:()=>C,frontmatter:()=>w});var t=y(c()),w={title:\"About Us\",description:\"Learn more about our company and mission\"};function d(n){let e=Object.assign({h1:\"h1\",p:\"p\",h2:\"h2\",ul:\"ul\",li:\"li\",strong:\"strong\"},n.components);return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(e.h1,{children:\"About Us\"}),`\n`,(0,t.jsx)(e.p,{children:\"Welcome to our about page! This is a sample MDX file that demonstrates how Contentlayer works with our Next.js application.\"}),`\n`,(0,t.jsx)(e.h2,{children:\"Our Mission\"}),`\n`,(0,t.jsx)(e.p,{children:\"We are dedicated to creating amazing web experiences using modern technologies like Next.js, TypeScript, and Tailwind CSS.\"}),`\n`,(0,t.jsx)(e.h2,{children:\"Technologies We Use\"}),`\n`,(0,t.jsxs)(e.ul,{children:[`\n`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.strong,{children:\"Next.js\"}),\" - React framework for production\"]}),`\n`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.strong,{children:\"TypeScript\"}),\" - Type-safe JavaScript\"]}),`\n`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.strong,{children:\"Tailwind CSS\"}),\" - Utility-first CSS framework\"]}),`\n`,(0,t.jsxs)(e.li,{children:[(0,t.jsx)(e.strong,{children:\"Contentlayer\"}),\" - Content management for MDX\"]}),`\n`]}),`\n`,(0,t.jsx)(e.p,{children:\"This content is processed by Contentlayer and made available to your Next.js application with full type safety.\"})]})}function b(n={}){let{wrapper:e}=n.components||{};return e?(0,t.jsx)(e,Object.assign({},n,{children:(0,t.jsx)(d,n)})):d(n)}var C=b;return j(S);})();\n;return Component;"
+        },
+        "_id": "pages/about.mdx",
+        "_raw": {
+          "sourceFilePath": "pages/about.mdx",
+          "sourceFileName": "about.mdx",
+          "sourceFileDir": "pages",
+          "contentType": "mdx",
+          "flattenedPath": "pages/about"
+        },
+        "type": "Page",
+        "slug": "/pages/about",
+        "slugAsParams": "pages/about"
+      },
+      "documentHash": "1762065567886",
+      "hasWarnings": false,
+      "documentTypeName": "Page"
+    }
+  }
+}
