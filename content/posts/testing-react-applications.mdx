@@ -1,0 +1,479 @@
+---
+title: Testing React Applications with Vitest
+description: A comprehensive guide to testing React components and utilities with Vitest and Testing Library
+date: 2024-02-01
+tags:
+  - testing
+  - react
+  - vitest
+  - best-practices
+author: Blog Author
+---
+
+# Testing React Applications with Vitest
+
+Testing is essential for maintaining code quality and preventing regressions. This guide covers testing React applications with Vitest and Testing Library.
+
+## Why Test?
+
+Testing provides numerous benefits:
+
+- **Confidence**: Deploy without fear
+- **Documentation**: Tests describe behavior
+- **Refactoring**: Change code safely
+- **Quality**: Catch bugs early
+- **Collaboration**: Clear expectations
+
+## Testing Philosophy
+
+### Test User Behavior
+
+Focus on testing what users see and do, not implementation details.
+
+❌ **Bad**: Testing internal state
+```typescript
+expect(component.state.count).toBe(1)
+```
+
+✅ **Good**: Testing visible output
+```typescript
+expect(screen.getByText('Count: 1')).toBeDefined()
+```
+
+### Test Confidence
+
+Prioritize tests by confidence they provide:
+
+1. **High Confidence**: E2E tests (expensive, slow)
+2. **Medium Confidence**: Integration tests (good balance)
+3. **Low Confidence**: Unit tests (cheap, fast)
+
+### Testing Trophy
+
+Aim for:
+- Lots of integration tests
+- Some unit tests
+- Few E2E tests
+
+## Setting Up Vitest
+
+### Installation
+
+```bash
+npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom
+```
+
+### Configuration
+
+`vitest.config.ts`:
+```typescript
+import { defineConfig } from 'vitest/config'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: 'jsdom',
+    globals: true,
+  },
+})
+```
+
+## Writing Tests
+
+### Unit Test Example
+
+Testing a utility function:
+
+```typescript
+import { describe, it, expect } from 'vitest'
+import { calculateReadingTime } from './reading-time'
+
+describe('calculateReadingTime', () => {
+  it('calculates time for 200 words as 1 minute', () => {
+    const text = Array(200).fill('word').join(' ')
+    expect(calculateReadingTime(text)).toBe(1)
+  })
+
+  it('rounds up partial minutes', () => {
+    const text = Array(250).fill('word').join(' ')
+    expect(calculateReadingTime(text)).toBe(2)
+  })
+
+  it('handles empty text', () => {
+    expect(calculateReadingTime('')).toBe(0)
+  })
+})
+```
+
+### Component Test Example
+
+Testing a React component:
+
+```typescript
+import { describe, it, expect } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { ThemeToggle } from './theme-toggle'
+
+describe('ThemeToggle', () => {
+  it('renders toggle button', () => {
+    render(<ThemeToggle />)
+    const button = screen.getByRole('button', { name: /toggle theme/i })
+    expect(button).toBeDefined()
+  })
+
+  it('toggles theme on click', () => {
+    render(<ThemeToggle />)
+    const button = screen.getByRole('button')
+    
+    fireEvent.click(button)
+    
+    // Verify theme changed
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+  })
+})
+```
+
+## Testing Library Queries
+
+### Query Priority
+
+Use queries in this order:
+
+1. **Accessible by everyone**:
+   - `getByRole`
+   - `getByLabelText`
+   - `getByPlaceholderText`
+   - `getByText`
+
+2. **Semantic queries**:
+   - `getByAltText`
+   - `getByTitle`
+
+3. **Test IDs** (last resort):
+   - `getByTestId`
+
+Example:
+```typescript
+// ✅ Good: Accessible query
+const button = screen.getByRole('button', { name: /submit/i })
+
+// ❌ Bad: Test ID
+const button = screen.getByTestId('submit-button')
+```
+
+## Async Testing
+
+### Waiting for Elements
+
+Use `waitFor` for async operations:
+
+```typescript
+import { waitFor } from '@testing-library/react'
+
+it('loads data', async () => {
+  render(<AsyncComponent />)
+  
+  await waitFor(() => {
+    expect(screen.getByText('Loaded')).toBeDefined()
+  })
+})
+```
+
+### Finding Elements
+
+Use `findBy` queries for async:
+
+```typescript
+it('finds async element', async () => {
+  render(<AsyncComponent />)
+  const element = await screen.findByText('Loaded')
+  expect(element).toBeDefined()
+})
+```
+
+## Mocking
+
+### Mock Functions
+
+```typescript
+import { vi } from 'vitest'
+
+it('calls callback', () => {
+  const callback = vi.fn()
+  const button = render(<Button onClick={callback} />)
+  
+  fireEvent.click(button)
+  
+  expect(callback).toHaveBeenCalled()
+})
+```
+
+### Mock Modules
+
+```typescript
+vi.mock('./api', () => ({
+  fetchData: vi.fn(() => Promise.resolve({ data: 'mocked' }))
+}))
+```
+
+### Mock Timers
+
+```typescript
+import { vi } from 'vitest'
+
+beforeEach(() => {
+  vi.useFakeTimers()
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
+
+it('delays execution', () => {
+  const callback = vi.fn()
+  setTimeout(callback, 1000)
+  
+  vi.advanceTimersByTime(1000)
+  
+  expect(callback).toHaveBeenCalled()
+})
+```
+
+## Test Organization
+
+### Structure
+
+```
+components/
+  search-bar.tsx
+  __tests__/
+    search-bar.test.tsx
+lib/
+  reading-time.ts
+  __tests__/
+    reading-time.test.ts
+```
+
+### Naming
+
+- Test files: `*.test.ts` or `*.test.tsx`
+- Descriptive test names
+- Group related tests with `describe`
+
+### Setup and Teardown
+
+```typescript
+import { beforeEach, afterEach } from 'vitest'
+
+describe('MyComponent', () => {
+  beforeEach(() => {
+    // Setup before each test
+  })
+
+  afterEach(() => {
+    // Cleanup after each test
+  })
+
+  it('does something', () => {
+    // Test
+  })
+})
+```
+
+## Best Practices
+
+### 1. Test Behavior, Not Implementation
+
+```typescript
+// ✅ Good
+it('displays error message on failed submission', () => {
+  render(<Form />)
+  fireEvent.click(screen.getByRole('button', { name: /submit/i }))
+  expect(screen.getByText(/error/i)).toBeDefined()
+})
+
+// ❌ Bad
+it('sets error state on failed submission', () => {
+  const { component } = render(<Form />)
+  component.handleSubmit()
+  expect(component.state.error).toBe(true)
+})
+```
+
+### 2. Avoid Testing Implementation Details
+
+Don't test:
+- Internal state
+- Private methods
+- Component lifecycle
+- CSS classes (unless for functionality)
+
+### 3. Write Maintainable Tests
+
+- Clear test names
+- Single assertion per test (ideally)
+- Arrange-Act-Assert pattern
+- No logic in tests
+
+### 4. Test Edge Cases
+
+```typescript
+describe('calculateDiscount', () => {
+  it('handles normal price', () => {
+    expect(calculateDiscount(100, 10)).toBe(90)
+  })
+
+  it('handles zero price', () => {
+    expect(calculateDiscount(0, 10)).toBe(0)
+  })
+
+  it('handles 100% discount', () => {
+    expect(calculateDiscount(100, 100)).toBe(0)
+  })
+
+  it('handles negative input', () => {
+    expect(() => calculateDiscount(-100, 10)).toThrow()
+  })
+})
+```
+
+### 5. Keep Tests Fast
+
+- Mock external dependencies
+- Avoid unnecessary renders
+- Use fake timers
+- Don't test the same thing twice
+
+## Coverage
+
+### Check Coverage
+
+```bash
+npm test -- --coverage
+```
+
+### Coverage Goals
+
+- **Utilities**: 90%+ coverage
+- **Components**: 70%+ coverage
+- **Critical paths**: 100% coverage
+
+### Coverage ≠ Quality
+
+High coverage doesn't guarantee:
+- Good tests
+- Tested behavior
+- Bug-free code
+
+Focus on meaningful tests, not just coverage numbers.
+
+## Common Mistakes
+
+### 1. Testing Implementation Details
+
+❌ Don't:
+```typescript
+expect(component.props.value).toBe('test')
+```
+
+✅ Do:
+```typescript
+expect(screen.getByDisplayValue('test')).toBeDefined()
+```
+
+### 2. Not Cleaning Up
+
+❌ Don't:
+```typescript
+it('test', () => {
+  render(<Component />)
+  // No cleanup
+})
+```
+
+✅ Do:
+```typescript
+import { cleanup } from '@testing-library/react'
+
+afterEach(() => {
+  cleanup()
+})
+```
+
+### 3. Testing Library Code
+
+Don't test:
+- React itself
+- Third-party libraries
+- Framework behavior
+
+Test your code's usage of these tools.
+
+## Debugging Tests
+
+### Screen Debug
+
+```typescript
+import { screen } from '@testing-library/react'
+
+it('debugs output', () => {
+  render(<Component />)
+  screen.debug() // Prints DOM
+})
+```
+
+### Console Logging
+
+```typescript
+it('logs values', () => {
+  const result = myFunction()
+  console.log('Result:', result)
+  expect(result).toBe(expected)
+})
+```
+
+### Vitest UI
+
+```bash
+npm run test:ui
+```
+
+Provides visual interface for debugging.
+
+## Continuous Integration
+
+Add to CI pipeline:
+
+```yaml
+- name: Run tests
+  run: npm test
+
+- name: Check coverage
+  run: npm test -- --coverage --reporter=json
+```
+
+Fail builds on:
+- Test failures
+- Coverage drops
+- Type errors
+
+## Resources
+
+- [Vitest Documentation](https://vitest.dev/)
+- [Testing Library](https://testing-library.com/)
+- [Kent C. Dodds Blog](https://kentcdodds.com/blog)
+- [Testing JavaScript Course](https://testingjavascript.com/)
+
+## Conclusion
+
+Good tests:
+- Give confidence
+- Test behavior
+- Are maintainable
+- Run fast
+- Catch real bugs
+
+Focus on testing what matters to users, not implementation details. Write tests that give you confidence to refactor and deploy.
+
+Happy testing! 🧪
