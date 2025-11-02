@@ -1,0 +1,23 @@
+# Environment
+.env
+.env*.local
+
+# Next.js
+.next
+out
+
+# Build outputs
+coverage
+build
+dist
+
+# Node
+node_modules
+
+# Package managers
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Misc
+.DS_Store
