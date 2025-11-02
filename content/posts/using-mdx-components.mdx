@@ -1,0 +1,31 @@
+---
+title: Using MDX Components in Posts
+description: You can embed React components inside your MDX content to create rich, interactive posts.
+date: 2024-10-15
+tags:
+  - mdx
+  - react
+---
+
+# MDX Components
+
+MDX lets you write JSX directly in your content. For example, you could render a custom component:
+
+{/* Example; in a real app, ensure this component exists and is passed via MDX components */}
+
+<div className="callout">This is an example callout rendered via JSX inside MDX.</div>
+
+You can also render dynamic content, pass props, and compose UI just like regular React.
+
+## Syntax Highlighting
+
+```tsx
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <button onClick={() => setCount((c) => c + 1)}>Count: {count}</button>
+  );
+}
+```

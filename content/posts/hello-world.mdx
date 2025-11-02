@@ -1,0 +1,42 @@
+---
+title: Hello, Contentlayer + MDX
+description: A sample post demonstrating MDX features, syntax highlighting, headings, and TOC.
+date: 2024-10-01
+tags:
+  - nextjs
+  - mdx
+---
+
+# Welcome
+
+This is a sample MDX post stored under `/content/posts`. It demonstrates:
+
+- GitHub-flavored Markdown (tables, task lists)
+- Syntax highlighting via `rehype-pretty-code`
+- Automatic heading anchors and a generated table of contents (TOC)
+- Frontmatter fields like title, description, tags, and draft
+
+## Table of Contents
+
+If you include a `## contents` heading, `remark-toc` can inject a table of contents here.
+
+## Code Example
+
+```ts
+export function add(a: number, b: number) {
+  return a + b;
+}
+```
+
+### Subsection A
+
+Some more content here.
+
+### Subsection B
+
+- [x] Task done
+- [ ] Task pending
+
+## Another Section
+
+A paragraph with `inline code` and a link to [Next.js](https://nextjs.org/).
