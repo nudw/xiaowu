@@ -1,0 +1,84 @@
+---
+title: Implementing Client-Side Search in Next.js
+description: A guide to building an efficient client-side search feature with JSON index and Fuse.js
+date: 2024-01-25
+tags:
+  - nextjs
+  - search
+  - javascript
+  - fuse.js
+author: Blog Author
+---
+
+# Implementing Client-Side Search in Next.js
+
+Search functionality is essential for content-heavy websites. Let's explore how to implement efficient client-side search.
+
+## Why Client-Side Search?
+
+Client-side search offers several advantages:
+
+- **Fast**: No server round-trips
+- **Simple**: No backend infrastructure needed
+- **Cost-effective**: No search service fees
+- **Privacy**: Search queries stay on the client
+
+## Using Fuse.js
+
+Fuse.js is a lightweight fuzzy-search library that's perfect for client-side search:
+
+```javascript
+import Fuse from 'fuse.js'
+
+const fuse = new Fuse(items, {
+  keys: ['title', 'description', 'tags'],
+  threshold: 0.4,
+})
+
+const results = fuse.search('query')
+```
+
+## Building a Search Index
+
+Create a search index from your content:
+
+```typescript
+export function buildSearchIndex(posts: Post[]) {
+  return posts.map(post => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    tags: post.tags,
+    url: post.url,
+  }))
+}
+```
+
+## Abstraction for Future Integration
+
+Design your search to easily swap providers:
+
+```typescript
+interface SearchProvider {
+  search(query: string): SearchResult[]
+}
+
+class JSONSearchProvider implements SearchProvider {
+  // Fuse.js implementation
+}
+
+class AlgoliaSearchProvider implements SearchProvider {
+  // Algolia implementation (future)
+}
+```
+
+## Performance Considerations
+
+- Use debouncing for search input
+- Limit result display
+- Consider pagination for large datasets
+- Cache search index in memory
+
+## Conclusion
+
+Client-side search is a great starting point for most blogs and documentation sites. As your content grows, you can migrate to services like Algolia without changing your UI.
